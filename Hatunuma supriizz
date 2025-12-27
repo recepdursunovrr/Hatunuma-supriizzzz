@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Aynur 💖</title>
+<style>
+body {
+  margin:0;
+  padding:0;
+  height:100vh;
+  background: linear-gradient(135deg,#ffb6c1,#ffe4e1);
+  font-family: 'Georgia', serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  overflow:hidden;
+  color:#4d0039;
+}
+#container {
+  max-width:600px;
+  padding:20px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius:20px;
+}
+button {
+  padding: 15px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 25px;
+  background: #ff4d6d;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s;
+  margin-top:20px;
+}
+button:hover {
+  transform: scale(1.1);
+}
+#mesaj {
+  font-size: 20px;
+  line-height:1.7;
+  display:none;
+  margin-top:20px;
+}
+.heart {
+  position: absolute;
+  font-size: 24px;
+  animation: float 6s linear infinite;
+}
+@keyframes float {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity:1;}
+  100% { transform: translateY(-800px) translateX(50px) rotate(360deg); opacity:0;}
+}
+#final {
+  font-size:28px;
+  margin-top:30px;
+  display:none;
+  animation: fadein 2s forwards;
+}
+@keyframes fadein {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+</style>
+</head>
+<body>
+
+<div id="container">
+  <h1>Aynur 💖</h1>
+  <p>Senin için küçük bir sürpriz hazırladım…</p>
+  <button onclick="goster()">Tıkla 🌸</button>
+  <div id="mesaj"></div>
+  <div id="final">💖 Sonsuza qədər 💖</div>
+</div>
+
+<audio id="muzik" autoplay loop>
+  <source src="Die_with_a_Smile.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const mesajMetni = [
+  "Birtanem,",
+  "Bazen seni kırıyorum, bazen yanlışlar yapıyorum ve istemeden seni kötü hissettirdiğim anlar oluyor.",
+  "Bunun farkındayım ve her seferinde daha iyisi olmaya çalışıyorum.",
+  "Sen benim hayatımın en değerli ve kıymetli parçasısın.",
+  "Sen benim en büyük yaşama ve mutluluk hevesimsin.",
+  "İyi ki varsın, iyi ki benimsin… 💗",
+  "Ne olursa olsun, hatalarım olsa da seni çok sevdiğimi ve her zaman seveceğimi unutma.",
+  "Sen benim kalbimsin, Aynur 💌"
+];
+
+function goster() {
+  document.getElementById("mesaj").style.display = "block";
+  let i=0;
+  function yaz() {
+    if(i < mesajMetni.length){
+      let p = document.createElement("p");
+      p.textContent = mesajMetni[i];
+      document.getElementById("mesaj").appendChild(p);
+      i++;
+      setTimeout(yaz, 2000); // 2 saniyə interval
+    } else {
+      document.getElementById("final").style.display="block";
+    }
+  }
+  yaz();
+  ucretliOlmadanKalp();
+}
+
+function ucretliOlmadanKalp(){
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className="heart";
+    heart.textContent="💖";
+    heart.style.left=Math.random()*window.innerWidth+"px";
+    heart.style.fontSize=(20+Math.random()*30)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>{heart.remove()},6000);
+  }, 500);
+}
+</script>
+
+</body>
+</html>
